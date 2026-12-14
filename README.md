@@ -346,7 +346,43 @@ Latest verified result: **174 modules transformed, built in 1.63s, 0 errors**.
 
 ---
 
-## 15. Verification Screenshots & Module Reports
+## 15. Application Demonstration & Verification Screenshots
+
+### 1. Home Page & Live System Health Check
+Live verification showing the React frontend connected to the Express API (`CivicFix API is running`) and MongoDB Atlas (`Connected`).
+![Home Page and Live System Health Check](docs/screenshots/01-home-health-check.png)
+
+### 2. Citizen Portal – Report a Civic Issue
+Citizen issue submission form with category selection, location input, description, and multi-image upload support.
+![Citizen Report a Civic Issue Form](docs/screenshots/02-citizen-report-issue.png)
+
+### 3. Complaint Details & Before / After Resolution Evidence
+Side-by-side comparison of the citizen's reported issue photo (`Before`) and the administrator's completion photo (`After`) with resolution details.
+![Before and After Resolution Evidence](docs/screenshots/03-before-after-resolution.jpg)
+
+### 4. Progress & Status Timeline
+Immutable status history tracking transitions (`Reported` → `In Progress` → `Resolved`) with timestamps, actor roles, and uploaded resolution evidence.
+![Progress and Status Timeline](docs/screenshots/04-progress-status-timeline.jpg)
+
+### 5. Citizen Portal – My Complaints & Filtering
+Citizen's personal complaint list with live search, status/category filters, unique tracking IDs (`CF-YYYYMMDD-XXXXXX`), and real-time notification bell.
+![Citizen My Complaints List](docs/screenshots/05-citizen-my-complaints.png)
+
+### 6. Admin Portal – All Civic Complaints Management
+Admin management table displaying all citizen reports with search, status, category, and date-range filters plus pagination.
+![Admin All Civic Complaints](docs/screenshots/06-admin-all-complaints.png)
+
+### 7. Admin Portal – Complaint Detail, Assignment & Resolution Upload
+Admin detail workspace for assigning departments/officers, updating status, and uploading after-completion photographs to mark a complaint resolved.
+![Admin Complaint Detail and Resolution Upload](docs/screenshots/07-admin-complaint-detail-resolve.jpg)
+
+### 8. Admin Dashboard – Status & Category Distribution Analytics
+Live MongoDB-backed status breakdown and category distribution charts.
+![Admin Status and Category Distribution](docs/screenshots/08-admin-distribution-charts.png)
+
+### 9. Admin Dashboard – Recent Complaints & Latest Activity Feed
+Real-time overview of recent citizen submissions and latest administrative status updates.
+![Admin Recent Complaints and Latest Activity](docs/screenshots/09-admin-recent-activity.png)
 
 ### Activity 01 – Authentication Verification
 | Bug Found | Bug Fixed | Backend Tests Passed |
