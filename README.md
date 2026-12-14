@@ -363,3 +363,16 @@ Latest verified result: **174 modules transformed, built in 1.63s, 0 errors**.
 - [Module 07 – Real-Time Notifications](documentation/modules/module-07/README.md)
 - [Module 08 – Cloud Media Storage (Cloudinary)](documentation/modules/module-08/README.md)
 - [Activity 02 – Complaint API](docs/code0/activity-02-complaint-api/README.md)
+
+---
+
+## 16. AI Development Experience (Code0)
+
+CivicFix was built module-by-module using **Code0** as an AI engineering workflow partner alongside **Google Antigravity**. Instead of generating isolated boilerplate, Code0 was used to inspect existing code, design backward-compatible schema and API extensions, catch edge-case security bugs, and write automated `node --test` suites verified against real MongoDB Atlas and Cloudinary instances.
+
+### Specific Tasks Where Code0 Was Used
+1. **Authentication & Portal Isolation Verification ([Activity 01](docs/code0/activity-01-authentication/README.md))**: Audited JWT issuance, `bcryptjs` hashing, and Citizen/Admin token separation so Citizen and Admin sessions do not collide in the browser.
+2. **Complaint Status Validation & API Hardening ([Activity 02](docs/code0/activity-02-complaint-api/README.md))**: Identified and fixed status-transition and `resolutionNote`/`rejectionReason` length-validation edge cases, backed by `server/test/complaintStatusRoute.test.js`.
+3. **Backend Security Audit & Upload Validation ([Activity 03](docs/code0/activity-03/README.md))**: Hardened multipart image uploads with magic-byte and dimension checks (`server/utils/imageValidator.js`), IDOR ownership checks, and sanitized `400`/`403`/`503` error handling.
+4. **Department Assignment & Real-Time Socket.IO Notifications (Modules 06–07)**: Designed the department/officer assignment workflow, authenticated Socket.IO rooms (`user:<userId>`, `admins`), and automated tests in `server/test/module06Workflow.test.js` and `server/test/module07Notifications.test.js`.
+5. **Cloudinary Authenticated Media & Signed URLs (Module 08)**: Migrated complaint and resolution photo storage from local disk to authenticated Cloudinary assets with short-lived signed delivery URLs and orphan cleanup (`server/test/module08Media.test.js`).
