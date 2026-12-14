@@ -82,33 +82,33 @@ Local civic infrastructure issues often go unreported or lack transparent tracki
 ## 6. System Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph Client["React + Vite Frontend (Port 5173)"]
-        CP["Citizen Portal\n/login, /register, /citizen/*"]
-        AP["Admin Portal\n/admin/login, /admin/*"]
-        SC["Axios Client + Socket.IO Client\nPortal-scoped JWT"]
+        CP["Citizen Portal (/login, /register, /citizen/*)"]
+        AP["Admin Portal (/admin/login, /admin/*)"]
+        SC["Axios HTTP Client + Socket.IO Client (Portal-Scoped JWT)"]
         CP --> SC
         AP --> SC
     end
 
     subgraph Server["Node.js + Express + Socket.IO Backend (Port 5000)"]
-        MW["Middleware\nCORS, Request Logger, DB Check,\nJWT Auth, Role Guard, Multer + Image Validator"]
-        RT["REST Routes\n/api/health, /api/auth, /api/complaints,\n/api/departments, /api/notifications"]
-        SIO["Socket.IO Server\nRooms: user:<id>, admins"]
-        SVC["Services\nComplaint, Department,\nNotification, Media, Migration"]
-        SC -->|HTTPS / REST + Multipart| MW
-        SC <-->|WebSocket + JWT| SIO
+        MW["Security & Validation Middleware (CORS, JWT Auth, Role Guard, Multer + Image Validator)"]
+        RT["REST API Routes (/health, /auth, /complaints, /departments, /notifications)"]
+        SVC["Business Services (Auth, Complaint, Department, Notification, Media, Migration)"]
+        SIO["Socket.IO Server (Authenticated Rooms: user:userId, admins)"]
         MW --> RT --> SVC
         SVC --> SIO
     end
 
     subgraph Cloud["Managed Cloud Services"]
-        MDB[("MongoDB Atlas\nUsers, Complaints,\nDepartments, Notifications")]
-        CLD[("Cloudinary\nAuthenticated Assets +\nSigned Delivery URLs")]
+        MDB[("MongoDB Atlas - Users, Complaints, Departments, Notifications")]
+        CLD[("Cloudinary - Authenticated Media Assets & Signed Delivery URLs")]
     end
 
-    SVC -->|Mongoose| MDB
-    SVC -->|Upload / Sign / Delete| CLD
+    SC -->|"HTTPS REST + Multipart"| MW
+    SC <-->|"WebSocket + JWT"| SIO
+    SVC -->|"Mongoose ODM"| MDB
+    SVC -->|"Upload / Sign URL / Delete"| CLD
 ```
 
 ---
