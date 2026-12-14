@@ -1,3 +1,6 @@
+import mongoose from 'mongoose';
+import multer from 'multer';
+
 /**
  * Handles requests to undefined routes with a 404 JSON response.
  */
@@ -11,7 +14,20 @@ export function notFoundHandler(req, res, next) {
  * Centralized Express error-handling middleware.
  */
 export function errorHandler(err, req, res, _next) {
-  const statusCode = err.statusCode || 500;
+  if (err instanceof multer.MulterError) {
+    const message =
+      err.code === 'LIMIT_FILE_SIZE'
+        ? 'Uploaded image exceeds the 5 MB size limit.'
+        : 'Invalid file upload request.';
+    return res.status(400).json({
+      success: false,
+      message,
+    });
+  }
+
+  const isMongooseValidationError =
+    err instanceof mongoose.Error.ValidationError;
+  const statusCode = isMongooseValidationError ? 400 : err.statusCode || 500;
 
   if (statusCode >= 500) {
     console.error(`[ERROR] ${err.stack || err.message}`);
@@ -19,6 +35,11 @@ export function errorHandler(err, req, res, _next) {
 
   res.status(statusCode).json({
     success: false,
-    message: err.message || 'Internal Server Error',
+    message:
+      statusCode >= 500
+        ? 'Internal Server Error'
+        : isMongooseValidationError
+          ? 'Request validation failed'
+          : err.message || 'Request failed',
   });
 }
